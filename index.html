@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State of the Movement Survey</title>
+<script src="https://js.zohostatic.com/creator/widgets/version/2.0/widgetsdk.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================
+   ROOT & RESET
+   ========================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #2E7D52;
+  --green-light: #E8F5EE;
+  --green-mid: #4CAF7D;
+  --navy: #12132B;
+  --navy-mid: #2D3052;
+  --blue-acc: #3B5BDB;
+  --red: #E53935;
+  --orange: #F57C00;
+  --bg: #F5F7FA;
+  --card: #FFFFFF;
+  --border: #E0E6ED;
+  --text: #1A1F36;
+  --text-muted: #6B7A99;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   LAYOUT
+   ========================================= */
+.survey-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+
+/* =========================================
+   HEADER & PROGRESS
+   ========================================= */
+.survey-header {
+  background: linear-gradient(135deg, #1a3d2c 0%, var(--green) 60%, #4CAF7D 100%);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-lg);
+}
+.survey-header .logo-area h1 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+.survey-header .logo-area p {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-top: 3px;
+}
+.survey-header .status-badge {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Progress bar */
+.progress-outer {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.progress-steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 70px;
+  cursor: pointer;
+  position: relative;
+}
+.progress-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: calc(50% + 16px);
+  right: calc(-50% + 16px);
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+.progress-step.done:not(:last-child)::after,
+.progress-step.active:not(:last-child)::after {
+  background: var(--green);
+}
+.step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--border);
+  color: var(--text-muted);
+  border: 2px solid var(--border);
+  position: relative;
+  z-index: 1;
+  transition: all 0.2s;
+}
+.progress-step.active .step-circle {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(46,125,82,0.2);
+}
+.progress-step.done .step-circle {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.step-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 5px;
+  text-align: center;
+  white-space: nowrap;
+}
+.progress-step.active .step-label { color: var(--green); font-weight: 700; }
+.progress-step.done .step-label { color: var(--green); }
+
+/* Progress bar line */
+.progress-bar-wrap {
+  margin-top: 10px;
+  background: #E0E6ED;
+  border-radius: 100px;
+  height: 4px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 100px;
+  transition: width 0.4s ease;
+}
+
+/* =========================================
+   CARDS & SECTIONS
+   ========================================= */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-title .step-num {
+  background: var(--green-light);
+  color: var(--green);
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.card-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+  line-height: 1.7;
+}
+
+/* Section heading inside a card */
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--green-light);
+  border-left: 4px solid var(--green);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 10px 16px;
+  margin: 24px 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+}
+.section-head .icon { font-size: 15px; }
+
+/* Info box */
+.info-box {
+  background: #EEF6F1;
+  border: 1px solid #C2DECE;
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 12.5px;
+  color: #2D5340;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+.info-box strong { display: block; margin-bottom: 2px; }
+
+/* =========================================
+   FORM FIELDS
+   ========================================= */
+.field-group {
+  margin-bottom: 18px;
+}
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.field-label .required { color: var(--red); margin-left: 3px; }
+.field-hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.field-error {
+  font-size: 11.5px;
+  color: var(--red);
+  margin-top: 4px;
+  display: none;
+}
+.field-error.visible { display: block; }
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(46,125,82,0.12);
+}
+.form-input.error, .form-select.error { border-color: var(--red); }
+.form-select { cursor: pointer; appearance: auto; }
+.form-textarea { resize: vertical; min-height: 80px; }
+
+/* Name fields side by side */
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* =========================================
+   PERCENTAGE INPUT ROW
+   ========================================= */
+.pct-grid {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.pct-grid:last-of-type { border-bottom: none; }
+.pct-label { font-size: 13px; color: var(--text); line-height: 1.4; }
+.pct-label small { display: block; font-size: 11px; color: var(--text-muted); }
+
+.pct-input {
+  width: 80px;
+  padding: 7px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  text-align: right;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pct-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(46,125,82,0.12); }
+.pct-input.error { border-color: var(--red); background: #FFF3F3; }
+
+.pct-prev {
+  width: 80px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  text-align: right;
+  background: #F8FAFF;
+  border: 1px solid #E0E6F0;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Column headers */
+.pct-col-headers {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  padding: 6px 0 10px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 4px;
+}
+.pct-col-headers span {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.pct-col-headers span:first-child { text-align: left; }
+
+/* Total row */
+.pct-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.pct-total-row .label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.pct-total-val {
+  font-size: 18px;
+  font-weight: 800;
+  min-width: 60px;
+  text-align: right;
+}
+.pct-total-val.ok { color: var(--green); }
+.pct-total-val.warn { color: var(--orange); }
+.pct-total-val.over { color: var(--red); }
+
+/* =========================================
+   COUNTRY SELECTION
+   ========================================= */
+.country-region {
+  margin-bottom: 20px;
+}
+.region-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 11px 16px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: background 0.15s, border-color 0.15s;
+  user-select: none;
+}
+.region-toggle:hover { background: var(--green-light); border-color: var(--green); }
+.region-toggle.has-selection { background: var(--green-light); border-color: var(--green); }
+.region-toggle .region-name { font-weight: 600; font-size: 13px; color: var(--text); }
+.region-toggle .region-count { font-size: 12px; font-weight: 700; color: var(--green); }
+.region-toggle .chevron { font-size: 12px; color: var(--text-muted); transition: transform 0.2s; }
+.region-toggle.open .chevron { transform: rotate(180deg); }
+
+.country-list {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #FAFBFD;
+  border: 1.5px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+.country-list.open { display: flex; }
+.country-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.15s;
+  user-select: none;
+}
+.country-chip:hover { border-color: var(--green); color: var(--green); }
+.country-chip.selected {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.country-chip input[type="checkbox"] { display: none; }
+
+/* =========================================
+   RADIO BUTTONS
+   ========================================= */
+.radio-group {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.radio-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: all 0.15s;
+  user-select: none;
+}
+.radio-opt:hover { border-color: var(--green); background: var(--green-light); }
+.radio-opt.selected { border-color: var(--green); background: var(--green-light); }
+.radio-opt input { display: none; }
+.radio-dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.15s;
+  flex-shrink: 0;
+}
+.radio-opt.selected .radio-dot { border-color: var(--green); }
+.radio-opt.selected .radio-dot::after {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+}
+.radio-opt span { font-size: 13px; font-weight: 500; }
+
+/* =========================================
+   NAVIGATION BUTTONS
+   ========================================= */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 0;
+  gap: 12px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 26px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+}
+.btn-prev {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  color: var(--text-muted);
+}
+.btn-prev:hover { border-color: var(--green); color: var(--green); }
+.btn-next {
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(46,125,82,0.35);
+}
+.btn-next:hover { background: #245F3F; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(46,125,82,0.4); }
+.btn-submit {
+  background: linear-gradient(135deg, var(--blue-acc), #5C7CFA);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(59,91,219,0.35);
+}
+.btn-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(59,91,219,0.4); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+.save-indicator {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.save-indicator .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: blink 1.5s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* =========================================
+   STEPS (HIDE/SHOW)
+   ========================================= */
+.step { display: none; }
+.step.active { display: block; }
+
+/* =========================================
+   INTRO STEP
+   ========================================= */
+.intro-banner {
+  background: linear-gradient(135deg, #1a3d2c, var(--green));
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.intro-banner h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+.intro-banner p { font-size: 15px; opacity: 0.9; line-height: 1.7; }
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.intro-pill {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.intro-pill h3 { font-size: 14px; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+.intro-pill p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.step-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.step-num-bubble {
+  width: 26px; height: 26px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-item p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.step-item p a { color: var(--blue-acc); font-weight: 600; text-decoration: none; }
+
+.begin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--blue-acc), #5C7CFA);
+  color: #fff;
+  padding: 15px 36px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 6px 20px rgba(59,91,219,0.35);
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+}
+.begin-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(59,91,219,0.4); }
+
+/* =========================================
+   THANK YOU
+   ========================================= */
+.thankyou-card {
+  text-align: center;
+  padding: 50px;
+}
+.thankyou-icon { font-size: 60px; margin-bottom: 16px; }
+.thankyou-card h2 { font-size: 26px; font-weight: 800; color: var(--green); margin-bottom: 12px; }
+.thankyou-card p { font-size: 15px; color: var(--text-muted); line-height: 1.8; max-width: 550px; margin: 0 auto; }
+
+/* =========================================
+   ALERT BANNER (validation)
+   ========================================= */
+.alert-banner {
+  display: none;
+  background: #FFF3F3;
+  border: 1px solid #FFCDD2;
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #C62828;
+  margin-bottom: 16px;
+}
+.alert-banner.visible { display: block; }
+
+/* =========================================
+   LOADING OVERLAY
+   ========================================= */
+.loading-overlay {
+  position: fixed; inset: 0;
+  background: rgba(255,255,255,0.85);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+  flex-direction: column;
+  gap: 16px;
+}
+.loading-overlay.hidden { display: none; }
+.spinner {
+  width: 40px; height: 40px;
+  border: 4px solid var(--border);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+
+/* =========================================
+   COMPACT NUMBER GRID (Intervention/Animal)
+   ========================================= */
+.compact-grid {
+  display: grid;
+  grid-template-columns: 1fr 80px 80px;
+  gap: 0;
+}
+.compact-grid .header-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 80px 80px;
+  padding: 6px 0 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.compact-grid .header-row span:last-child,
+.compact-grid .header-row span:nth-child(2) { text-align: right; }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 700px) {
+  .intro-grid { grid-template-columns: 1fr; }
+  .name-row { grid-template-columns: 1fr; }
+  .survey-header { flex-direction: column; gap: 12px; text-align: center; }
+  .step-label { display: none; }
+  .pct-col-headers span:last-child,
+  .pct-prev { display: none; }
+  .pct-grid { grid-template-columns: 1fr auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loadingText">Loading survey data…</div>
+</div>
+
+<div class="survey-wrapper">
+
+  <!-- HEADER -->
+  <div class="survey-header">
+    <div class="logo-area">
+      <h1>🐾 State of the Movement Survey</h1>
+      <p>Stray Dog Institute · Movement Hub · <span id="surveyYear">2026</span></p>
+    </div>
+    <div class="status-badge" id="statusBadge">New</div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-outer">
+    <div class="progress-steps" id="progressSteps"></div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- ALERT BANNER -->
+  <div class="alert-banner" id="alertBanner"></div>
+
+  <!-- ============================================================
+       STEP 0: INTRODUCTION
+       ============================================================ -->
+  <div class="step active" id="step-0">
+    <div class="intro-banner">
+      <h1>State of the Movement Survey</h1>
+      <p>A survey of organizations working to benefit animals farmed or caught for food.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">About This Survey</div>
+      <p style="font-size:13.5px;line-height:1.8;color:var(--text-muted)">
+        Stray Dog Institute kindly requests your participation in this survey of organizations working to benefit animals farmed or caught for food. Survey responses will help to illuminate the financial resources available to these organizations and how they allocate those resources by country, animal, intervention, and outcome.
+      </p>
+      <p style="font-size:13.5px;line-height:1.8;color:var(--text-muted);margin-top:10px">
+        This survey is open to organizations worldwide whose core purpose includes reducing, reforming, or replacing the use of animals in the food system. Organizations may be nonprofit or for-profit.
+      </p>
+    </div>
+
+    <div class="intro-grid">
+      <div class="intro-pill">
+        <h3>📅 Survey Deadline</h3>
+        <p>The survey will remain open until <strong id="deadlineDisplay">September 30, 2026</strong>. Earlier submission helps begin analysis and is appreciated.</p>
+      </div>
+      <div class="intro-pill">
+        <h3>📋 17 Questions</h3>
+        <p>Some in several parts. Should take less than 30 minutes for small organizations and approximately 60 minutes for large organizations.</p>
+      </div>
+      <div class="intro-pill">
+        <h3>🔒 Confidentiality</h3>
+        <p>All published data will be grouped into broad categories. No information that could identify an individual organization will be included.</p>
+      </div>
+      <div class="intro-pill">
+        <h3>✏️ Editable Until Submit</h3>
+        <p>Your answers are automatically saved when you move between pages. All pages can be edited until "Submit" is clicked on the last page.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Instructions</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-num-bubble">1</div><p>Please submit only one response per organization.</p></div>
+        <div class="step-item"><div class="step-num-bubble">2</div><p>Before starting, please review the survey questions and have ready information about staff size and annual revenue and expenses.</p></div>
+        <div class="step-item"><div class="step-num-bubble">3</div><p>Your answers are automatically saved when you move forward or backward to a different page.</p></div>
+        <div class="step-item"><div class="step-num-bubble">4</div><p>Answers on all pages can be edited until <strong>"Submit"</strong> is clicked on the last page.</p></div>
+        <div class="step-item"><div class="step-num-bubble">5</div><p>Anyone from your organization with editing access can review and edit responses until the survey is formally submitted.</p></div>
+        <div class="step-item"><div class="step-num-bubble">6</div><p>If you need help, please email us at <a href="mailto:surveys@straydoginstitute.org">surveys@straydoginstitute.org</a></p></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:20px 0">
+      <p style="font-size:14px;font-weight:600;color:var(--green);margin-bottom:18px">We know your time is valuable. Thank you for your response!</p>
+      <button class="begin-btn" onclick="beginSurvey()">Begin Survey →</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STEP 1: PROFILE INFORMATION
+       ============================================================ -->
+  <div class="step" id="step-1">
+    <div class="card">
+      <div class="card-title"><span class="step-num">Section 1</span> Profile Information</div>
+      <div class="card-desc">Please tell us about yourself and your organization.</div>
+
+      <div class="name-row">
+        <div class="field-group">
+          <label class="field-label">1a. First Name <span class="required">*</span></label>
+          <input type="text" class="form-input" id="f_first_name" placeholder="First name">
+          <div class="field-error" id="err_first_name">First name is required.</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">1b. Last Name <span class="required">*</span></label>
+          <input type="text" class="form-input" id="f_last_name" placeholder="Last name">
+          <div class="field-error" id="err_last_name">Last name is required.</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">2. What is your work email address? <span class="required">*</span></label>
+        <input type="email" class="form-input" id="f_email" placeholder="you@organization.org">
+        <div class="field-error" id="err_email">A valid email address is required.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">3. What is your job title?</label>
+        <input type="text" class="form-input" id="f_job_title" placeholder="e.g. Executive Director">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">4a. What is your organization's legal name? <span class="required">*</span></label>
+        <input type="text" class="form-input" id="f_org_name" placeholder="Legal organization name">
+        <div class="field-hint">If your organization is not registered, please provide the name it uses for its activities.</div>
+        <div class="field-error" id="err_org_name">Organization name is required.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">4b. Does your organization use any other name(s)?</label>
+        <input type="text" class="form-input" id="f_other_names" placeholder="Other names (leave blank if none)">
+        <div class="field-hint">If so, please list them here. If not, leave this question blank.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">5. What is your organization's full website URL?</label>
+        <input type="url" class="form-input" id="f_website" placeholder="https://www.yourorg.org">
+        <div class="field-hint">If your organization does not have a website, leave this blank.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">6. In what country is your organization's headquarters located? <span class="required">*</span></label>
+        <select class="form-select" id="f_hq_country">
+          <option value="">— Select country —</option>
+        </select>
+        <div class="field-hint">If your organization has headquarters in more than one country, select the primary one.</div>
+        <div class="field-error" id="err_hq_country">Headquarters country is required.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">7. When did your organization's last fiscal year end? <span class="required">*</span></label>
+        <input type="date" class="form-input" id="f_fiscal_year_end">
+        <div class="field-hint">For many organizations, the fiscal year ends in December. E.g., 31 December 2025.</div>
+        <div class="field-error" id="err_fiscal_year_end">Fiscal year end date is required.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Currency for Financial Reporting <span class="required">*</span></label>
+        <select class="form-select" id="f_currency">
+          <option value="">— Select currency —</option>
+        </select>
+        <div class="field-hint">Your selected currency will apply to all financial questions in this survey.</div>
+        <div class="field-error" id="err_currency">Currency selection is required.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">8. How many paid staff members worked for your organization at the end of your last fiscal year? <span class="required">*</span></label>
+        <input type="number" class="form-input" id="f_staff_count" placeholder="e.g. 12" min="0">
+        <div class="field-hint">Include only those working at least 50% of what your organization considers full time. Include employees and contractors.</div>
+        <div class="field-error" id="err_staff_count">Staff count is required.</div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-prev" onclick="goStep(0)">← Previous</button>
+      <span class="save-indicator"><span class="dot"></span> <span id="saveStatus1">Auto-saving…</span></span>
+      <button class="btn btn-next" onclick="nextStep(1)">Next: Revenue →</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STEP 2: REVENUE
+       ============================================================ -->
+  <div class="step" id="step-2">
+    <div class="card">
+      <div class="card-title"><span class="step-num">Section 2</span> Revenue</div>
+      <div class="card-desc">In this section, we seek to understand your organization's revenue and its sources. Programs within academic institutions should report revenue for the program, not the full academic institution.</div>
+
+      <div class="field-group">
+        <label class="field-label">9a. For the fiscal year ending <strong id="fyDateDisplay2">your last fiscal year</strong>, what was your organization's total revenue from all sources? <span class="required">*</span></label>
+        <input type="number" class="form-input" id="f_total_revenue" placeholder="e.g. 500000" min="0">
+        <div class="field-hint">Please enter your answer as a number without commas, periods, or currency symbols.</div>
+        <div class="field-error" id="err_total_revenue">Total revenue is required.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">9b. Please select the currency for the revenue number above.</label>
+        <select class="form-select" id="f_revenue_currency">
+          <option value="">— Select currency —</option>
+        </select>
+      </div>
+
+      <div class="section-head"><span class="icon">📊</span> 10. Revenue Sources</div>
+      <div class="info-box">
+        <strong>Instructions</strong>
+        Please use the fields to assign an approximate percentage from 0 to 100 to each revenue source below. The total must equal <strong>100%</strong>.
+      </div>
+
+      <div class="pct-col-headers">
+        <span>Revenue Source</span>
+        <span>Current Year %</span>
+        <span>Previously Reported %</span>
+      </div>
+
+      <div id="revenueSourcesGrid">
+        <!-- Filled dynamically -->
+      </div>
+
+      <div class="pct-total-row">
+        <span class="label">Revenue Total</span>
+        <span class="pct-total-val warn" id="revenueTotalVal">0%</span>
+      </div>
+      <div class="field-error visible" id="err_revenue_total" style="display:none;text-align:right;margin-top:6px">Revenue percentages must total exactly 100%.</div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-prev" onclick="goStep(1)">← Previous</button>
+      <span class="save-indicator"><span class="dot"></span> <span id="saveStatus2">Auto-saving…</span></span>
+      <button class="btn btn-next" onclick="nextStep(2)">Next: Expenses →</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STEP 3: EXPENSES & FOCUS AREA
+       ============================================================ -->
+  <div class="step" id="step-3">
+    <div class="card">
+      <div class="card-title"><span class="step-num">Section 3</span> Expenses &amp; Focus Areas</div>
+      <div class="card-desc">In this section, we seek to understand your organization's expenses and focus areas. Programs within academic institutions should report expenses for the program, not the full academic institution.</div>
+
+      <div class="field-group">
+        <label class="field-label">11a. For the fiscal year ending <strong id="fyDateDisplay3">your last fiscal year</strong>, what were your organization's total expenses? <span class="required">*</span></label>
+        <input type="number" class="form-input" id="f_total_expenses" placeholder="e.g. 450000" min="0">
+        <div class="field-hint">Please enter your answer as a number without commas, periods, or currency symbols.</div>
+        <div class="field-error" id="err_total_expenses">Total expenses is required.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">11b. Please select the currency for the expenses number above.</label>
+        <select class="form-select" id="f_expenses_currency">
+          <option value="">— Select currency —</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">11c. During the fiscal year ending <strong id="fyDateDisplay3b">your last fiscal year</strong>, how much funding did you grant to other organizations (regranting)?</label>
+        <input type="number" class="form-input" id="f_regrant_amount" placeholder="0 if none" min="0">
+        <div class="field-hint">Please enter your answer as a number without commas, periods, or currency symbols. If none, leave blank.</div>
+      </div>
+
+      <div class="section-head"><span class="icon">🎯</span> 12. Expense Focus Areas</div>
+      <div class="info-box">
+        <strong>Instructions</strong>
+        Please estimate the percentage of programmatic expenses allocated to each area of work. Total must equal <strong>100%</strong>.
+      </div>
+
+      <div class="pct-col-headers">
+        <span>Focus Area</span>
+        <span>Current Year %</span>
+        <span>Previously Reported %</span>
+      </div>
+
+      <div class="pct-grid">
+        <div class="pct-label">Work directly or indirectly benefiting <strong>animals farmed or caught for food</strong></div>
+        <input type="number" class="pct-input" id="f_focus_food_animals" placeholder="0" min="0" max="100" oninput="calcTotal('focus')">
+        <div class="pct-prev" id="prev_focus_food_animals">—</div>
+      </div>
+      <div class="pct-grid">
+        <div class="pct-label">Work directly or indirectly benefiting <strong>other non-human animals</strong></div>
+        <input type="number" class="pct-input" id="f_focus_other_animals" placeholder="0" min="0" max="100" oninput="calcTotal('focus')">
+        <div class="pct-prev" id="prev_focus_other_animals">—</div>
+      </div>
+      <div class="pct-grid">
+        <div class="pct-label">Work directly or indirectly benefiting <strong>humans or other concerns</strong></div>
+        <input type="number" class="pct-input" id="f_focus_humans" placeholder="0" min="0" max="100" oninput="calcTotal('focus')">
+        <div class="pct-prev" id="prev_focus_humans">—</div>
+      </div>
+
+      <div class="pct-total-row">
+        <span class="label">Focus Area Total</span>
+        <span class="pct-total-val warn" id="focusTotalVal">0%</span>
+      </div>
+      <div class="field-error" id="err_focus_total" style="text-align:right;margin-top:6px">Focus area percentages must total exactly 100%.</div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-prev" onclick="goStep(2)">← Previous</button>
+      <span class="save-indicator"><span class="dot"></span> Auto-saving…</span>
+      <button class="btn btn-next" onclick="nextStep(3)">Next: Expenses by Country →</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STEP 4: EXPENSES BY COUNTRY
+       ============================================================ -->
+  <div class="step" id="step-4">
+    <div class="card">
+      <div class="card-title"><span class="step-num">Section 4</span> Expenses by Country</div>
+      <div class="card-desc">All questions in this section refer to your organization's expenses during the last fiscal year that directly or indirectly benefited animals farmed or caught for food.</div>
+
+      <div class="info-box">
+        <strong>UN SDG Regional Groups</strong>
+        The list uses country names and regional groupings from the <a href="https://unstats.un.org/sdgs/indicators/regional-groups/" target="_blank" style="color:var(--blue-acc)">United Nations Sustainable Development Goals</a>. Please use the checkboxes to indicate all countries where your organization incurred expenses.
+      </div>
+
+      <div class="section-head"><span class="icon">🌍</span> 13. Countries Where Expenses Were Incurred</div>
+      <div id="countryRegions"><!-- filled by JS --></div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-prev" onclick="goStep(3)">← Previous</button>
+      <span class="save-indicator"><span class="dot"></span> Auto-saving…</span>
+      <button class="btn btn-next" onclick="nextStep(4)">Next: Expenses by Animal →</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STEP 5: EXPENSES BY ANIMAL
+       ============================================================ -->
+  <div class="step" id="step-5">
+    <div class="card">
+      <div class="card-title"><span class="step-num">Section 5</span> Expenses by Animal</div>
+      <div class="card-desc">All questions in this section refer to your organization's expenses during the last fiscal year that directly or indirectly benefited animals farmed or caught for food.</div>
+
+      <div class="info-box">
+        <strong>Alternative protein note</strong>
+        Alternative protein organizations and others whose work indirectly benefits animals may wish to select from among the initial "ALL" categories or the "Unspecified" category at the end.
+      </div>
+
+      <div class="section-head"><span class="icon">🐄</span> 14. Please estimate the percentage of expenses allocated to each animal category (must total 100%)</div>
+
+      <div class="pct-col-headers">
+        <span>Animal Category</span>
+        <span>Current Year %</span>
+        <span>Previously Reported %</span>
+      </div>
+
+      <div id="animalGrid"><!-- filled by JS --></div>
+
+      <div class="pct-total-row">
+        <span class="label">Animal Total</span>
+        <span class="pct-total-val warn" id="animalTotalVal">0%</span>
+      </div>
+      <div class="field-error" id="err_animal_total" style="text-align:right;margin-top:6px">Animal percentages must total exactly 100%.</div>
+
+      <div class="field-group" style="margin-top:20px">
+        <label class="field-label">15b. If you assigned a percentage to any "other" category, please specify those animals here.</label>
+        <textarea class="form-textarea" id="f_other_animals_specify" placeholder="Leave blank if not applicable"></textarea>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-prev" onclick="goStep(4)">← Previous</button>
+      <span class="save-indicator"><span class="dot"></span> Auto-saving…</span>
+      <button class="btn btn-next" onclick="nextStep(5)">Next: Expenses by Intervention →</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STEP 6: EXPENSES BY INTERVENTION
+       ============================================================ -->
+  <div class="step" id="step-6">
+    <div class="card">
+      <div class="card-title"><span class="step-num">Section 6</span> Expenses by Intervention</div>
+      <div class="card-desc">All questions in this section refer to your organization's expenses during the last fiscal year that directly or indirectly benefited animals farmed or caught for food.</div>
+
+      <div class="info-box">
+        <strong>Intervention Categories</strong>
+        We created the categories below to reflect the full range of interventions, organized by intervention target: Government, Business, Public, Movement, and Animals. Please do your best to use the categories given.
+      </div>
+
+      <div class="section-head"><span class="icon">⚡</span> 16a. Please estimate the percentage of expenses allocated to each intervention (must total 100%)</div>
+
+      <div class="pct-col-headers">
+        <span>Intervention</span>
+        <span>Current Year %</span>
+        <span>Previously Reported %</span>
+      </div>
+
+      <div id="interventionGrid"><!-- filled by JS --></div>
+
+      <div class="pct-total-row">
+        <span class="label">Intervention Total</span>
+        <span class="pct-total-val warn" id="interventionTotalVal">0%</span>
+      </div>
+      <div class="field-error" id="err_intervention_total" style="text-align:right;margin-top:6px">Intervention percentages must total exactly 100%.</div>
+
+      <div class="field-group" style="margin-top:20px">
+        <label class="field-label">16b. If you assigned a percentage to "OTHER", please specify here.</label>
+        <textarea class="form-textarea" id="f_other_intervention_specify" placeholder="Leave blank if not applicable"></textarea>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-prev" onclick="goStep(5)">← Previous</button>
+      <span class="save-indicator"><span class="dot"></span> Auto-saving…</span>
+      <button class="btn btn-next" onclick="nextStep(6)">Next: Expenses by Outcome →</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STEP 7: EXPENSES BY OUTCOME
+       ============================================================ -->
+  <div class="step" id="step-7">
+    <div class="card">
+      <div class="card-title"><span class="step-num">Section 7</span> Expenses by Intended Outcome</div>
+      <div class="card-desc">All questions in this section refer to your organization's expenses during the last fiscal year that directly or indirectly benefited animals farmed or caught for food.</div>
+
+      <div class="section-head"><span class="icon">🎯</span> 17. Please estimate the percentage of expenses allocated to each intended outcome (must total 100%)</div>
+
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px">
+        The list reflects the animal advocacy outcomes identified in Animal Charity Evaluators' <a href="https://animalcharityevaluators.org/research/methodology/menu-of-outcomes/" target="_blank" style="color:var(--blue-acc)">Menu of Outcomes</a>.
+      </p>
+
+      <div class="pct-col-headers">
+        <span>Intended Outcome</span>
+        <span>Current Year %</span>
+        <span>Previously Reported %</span>
+      </div>
+
+      <div id="outcomeGrid"><!-- filled by JS --></div>
+
+      <div class="pct-total-row">
+        <span class="label">Outcome Total</span>
+        <span class="pct-total-val warn" id="outcomeTotalVal">0%</span>
+      </div>
+      <div class="field-error" id="err_outcome_total" style="text-align:right;margin-top:6px">Outcome percentages must total exactly 100%.</div>
+
+      <div class="section-head" style="margin-top:28px"><span class="icon">📧</span> Survey Updates</div>
+      <div class="field-group">
+        <label class="field-label">May we send you occasional emails about the survey results and future editions of this survey?</label>
+        <div class="radio-group" id="emailOptInGroup">
+          <label class="radio-opt" onclick="selectRadio('emailOptIn','Yes',this)"><input type="radio" name="emailOptIn" value="Yes"><div class="radio-dot"></div><span>Yes</span></label>
+          <label class="radio-opt" onclick="selectRadio('emailOptIn','No',this)"><input type="radio" name="emailOptIn" value="No"><div class="radio-dot"></div><span>No</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-prev" onclick="goStep(6)">← Previous</button>
+      <span class="save-indicator"><span class="dot"></span> Auto-saving…</span>
+      <button class="btn btn-next" onclick="nextStep(7)">Next: Privacy &amp; Submit →</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STEP 8: PRIVACY & SUBMIT
+       ============================================================ -->
+  <div class="step" id="step-8">
+    <div class="card">
+      <div class="card-title"><span class="step-num">Final Section</span> Privacy &amp; Permissions</div>
+      <div class="card-desc">Before submitting, please indicate your data sharing preferences.</div>
+
+      <div class="info-box">
+        <strong>Survey Responses</strong>
+        If we choose, may we share your organization's responses to the State of Movement survey in 2026 (and 2024, if applicable) with other parties vetted by Stray Dog Institute?
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Funders</label>
+        <div class="radio-group">
+          <label class="radio-opt" onclick="selectRadio('perm_funders','Yes',this)"><input type="radio" name="perm_funders" value="Yes"><div class="radio-dot"></div><span>Yes</span></label>
+          <label class="radio-opt" onclick="selectRadio('perm_funders','No',this)"><input type="radio" name="perm_funders" value="No"><div class="radio-dot"></div><span>No</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Funder collaboratives (e.g., Senterra Funders)</label>
+        <div class="radio-group">
+          <label class="radio-opt" onclick="selectRadio('perm_funder_collab','Yes',this)"><input type="radio" name="perm_funder_collab" value="Yes"><div class="radio-dot"></div><span>Yes</span></label>
+          <label class="radio-opt" onclick="selectRadio('perm_funder_collab','No',this)"><input type="radio" name="perm_funder_collab" value="No"><div class="radio-dot"></div><span>No</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Fundraising platforms (e.g., Granti)</label>
+        <div class="radio-group">
+          <label class="radio-opt" onclick="selectRadio('perm_fundraising','Yes',this)"><input type="radio" name="perm_fundraising" value="Yes"><div class="radio-dot"></div><span>Yes</span></label>
+          <label class="radio-opt" onclick="selectRadio('perm_fundraising','No',this)"><input type="radio" name="perm_fundraising" value="No"><div class="radio-dot"></div><span>No</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Research organizations (e.g., Faunalytics)</label>
+        <div class="radio-group">
+          <label class="radio-opt" onclick="selectRadio('perm_research','Yes',this)"><input type="radio" name="perm_research" value="Yes"><div class="radio-dot"></div><span>Yes</span></label>
+          <label class="radio-opt" onclick="selectRadio('perm_research','No',this)"><input type="radio" name="perm_research" value="No"><div class="radio-dot"></div><span>No</span></label>
+        </div>
+      </div>
+
+      <div style="background:var(--green-light);border:1px solid #c8e6c9;border-radius:var(--radius);padding:24px;margin-top:24px;text-align:center">
+        <p style="font-size:15px;font-weight:700;color:var(--green);margin-bottom:8px">Ready to Submit?</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px;line-height:1.7">
+          By clicking Submit, you confirm that all responses are complete and accurate. Once submitted, responses cannot be edited.
+        </p>
+        <button class="btn btn-submit" onclick="submitSurvey()">✓ Submit Survey</button>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-prev" onclick="goStep(7)">← Previous</button>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STEP 9: THANK YOU
+       ============================================================ -->
+  <div class="step" id="step-9">
+    <div class="card thankyou-card">
+      <div class="thankyou-icon">🎉</div>
+      <h2>Thank You!</h2>
+      <p>Your survey response has been submitted successfully. Stray Dog Institute sincerely appreciates your participation.<br><br>We plan to publish a report by the end of <strong>2026</strong> presenting findings in aggregate.</p>
+      <p style="margin-top:20px;font-size:13px">If you have any questions, please contact <a href="mailto:surveys@straydoginstitute.org" style="color:var(--blue-acc)">surveys@straydoginstitute.org</a></p>
+    </div>
+  </div>
+
+</div><!-- /survey-wrapper -->
+
+<script>
+/* =========================================================
+   ZOHO CREATOR WIDGET - STATE OF MOVEMENT SURVEY
+   App: straydoginstitute / stray-dog-institute
+   ========================================================= */
+
+// ---- App Config ----
+const APP_NAME    = "movement-hub";
+const APP_OWNER   = "straydoginstitute";
+const FORM_NAME   = "State_of_the_Movement_Survey";
+const REPORT_NAME = "State_of_the_Movement_Survey_Report";
+
+// ---- Survey State ----
+let currentStep  = 0;
+let surveyRecord = null;   // existing record (if any)
+let prevRecord   = null;   // previous year record
+let surveyId     = null;   // record ID for updates
+let hubId        = null;
+let loginEmail   = null;
+let currentYear  = new Date().getFullYear();
+let fiscalYearEnd = "";
+let radioValues  = {};
+
+// ---- Step Config ----
+const STEPS = [
+  { label: "Intro",        id: "step-0" },
+  { label: "Profile",      id: "step-1" },
+  { label: "Revenue",      id: "step-2" },
+  { label: "Expenses",     id: "step-3" },
+  { label: "Countries",    id: "step-4" },
+  { label: "Animals",      id: "step-5" },
+  { label: "Intervention", id: "step-6" },
+  { label: "Outcomes",     id: "step-7" },
+  { label: "Submit",       id: "step-8" },
+  { label: "Done",         id: "step-9" },
+];
+
+// ---- Revenue Sources ----
+const REVENUE_SOURCES = [
+  { id: "f_rev_philanthropy",    field: "Philanthropy_foundations_individuals",               label: "Philanthropy (foundations, individuals)" },
+  { id: "f_rev_goods",           field: "Goods_or_services_provided_consulting_fees_sales_dues_etc", label: "Goods or services provided (consulting fees, sales, dues, etc.)" },
+  { id: "f_rev_investment",      field: "Investment_revenue_stocks_bonds_real_estate_etc",    label: "Investment revenue (stocks, bonds, real estate, etc.)" },
+  { id: "f_rev_private_fin",     field: "Private_financial_institutions_loans_financing",    label: "Private financial institutions (loans, financing)" },
+  { id: "f_rev_venture",         field: "Private_investment_venture_capital",                label: "Private investment (venture capital)" },
+  { id: "f_rev_government",      field: "Public_institutional_support_government_grants_or_programs", label: "Government and other institutional support", hint: "Government grants, university funding, or support from other institutions not captured elsewhere." },
+];
+
+const PREV_REVENUE_FIELDS = {
+  "Philanthropy_foundations_individuals":                    "Prev_Philanthropy_foundations_individuals",
+  "Goods_or_services_provided_consulting_fees_sales_dues_etc": "Prev_Goods_or_services_provided_consulting_fees_sales_dues_etc",
+  "Investment_revenue_stocks_bonds_real_estate_etc":         "Prev_Investment_revenue_stocks_bonds_real_estate_etc",
+  "Private_financial_institutions_loans_financing":          "Prev_Private_financial_institutions_loans_financing",
+  "Private_investment_venture_capital":                      "Prev_Private_investment_venture_capital",
+  "Public_institutional_support_government_grants_or_programs": "Prev_Public_institutional_support_government_grants_or_programs",
+};
+
+// ---- Animal Fields ----
+const ANIMALS = [
+  { id:"f_an_all_farm_terr",  field:"ALL_FARMED_TERRESTRIAL_animals",   label:"ALL FARMED TERRESTRIAL animals" },
+  { id:"f_an_all_wc_terr",    field:"ALL_WILD_CAUGHT_TERRESTRIAL_animals", label:"ALL WILD-CAUGHT TERRESTRIAL animals" },
+  { id:"f_an_all_farm_aqua",  field:"ALL_FARMED_AQUATIC_animals",        label:"ALL FARMED AQUATIC animals" },
+  { id:"f_an_all_wc_aqua",    field:"ALL_WILD_CAUGHT_AQUATIC_animals",   label:"ALL WILD-CAUGHT AQUATIC animals" },
+  { id:"f_an_broiler",        field:"Broiler_chickens",                  label:"Broiler chickens" },
+  { id:"f_an_egg",            field:"Egg_laying_chickens",               label:"Egg-laying chickens" },
+  { id:"f_an_ducks",          field:"Ducks",                             label:"Ducks" },
+  { id:"f_an_geese",          field:"Geese",                             label:"Geese" },
+  { id:"f_an_turkeys",        field:"Turkeys",                           label:"Turkeys" },
+  { id:"f_an_buffalo",        field:"Buffalo",                           label:"Buffalo" },
+  { id:"f_an_cattle",         field:"Cattle",                            label:"Cattle" },
+  { id:"f_an_hogs",           field:"Hogs_and_or_pigs",                  label:"Hogs and/or pigs" },
+  { id:"f_an_horses",         field:"Horses_asses_and_or_camelids",      label:"Horses, asses, and/or camelids" },
+  { id:"f_an_sheep",          field:"Sheep",                             label:"Sheep" },
+  { id:"f_an_goats",          field:"Goats",                             label:"Goats" },
+  { id:"f_an_rabbits",        field:"Rabbits_hares_and_or_other_rodents", label:"Rabbits, hares, and/or other rodents" },
+  { id:"f_an_insects",        field:"Farmed_insects",                    label:"Farmed insects" },
+  { id:"f_an_other_farm_terr",field:"Other_farmed_terrestrial_animals",  label:"Other farmed terrestrial animals", hint:"please specify in 15b below" },
+  { id:"f_an_other_wc_terr",  field:"Other_wild_caught_terrestrial_animals", label:"Other wild-caught terrestrial animals", hint:"please specify in 15b below" },
+  { id:"f_an_farm_fish",      field:"Farmed_fish",                       label:"Farmed fish" },
+  { id:"f_an_farm_crust",     field:"Farmed_crustaceans_bivalves_and_or_gastropods", label:"Farmed crustaceans, bivalves, and/or gastropods", hint:"e.g., crabs, lobsters, shrimp, oysters, clams, snails" },
+  { id:"f_an_farm_ceph",      field:"Farmed_cephalopods",                label:"Farmed cephalopods", hint:"e.g., octopuses, cuttlefish, squid" },
+  { id:"f_an_other_farm_aqua",field:"Other_farmed_aquatic_animals",      label:"Other farmed aquatic animals", hint:"please specify in 15b below" },
+  { id:"f_an_wc_fish",        field:"Wild_caught_fish",                  label:"Wild-caught fish" },
+  { id:"f_an_wc_crust",       field:"Wild_caught_crustaceans_bivalves_and_or_gastropods", label:"Wild-caught crustaceans, bivalves, and/or gastropods" },
+  { id:"f_an_wc_ceph",        field:"Wild_caught_cephalopods",           label:"Wild-caught cephalopods" },
+  { id:"f_an_wc_mammals",     field:"Wild_caught_aquatic_mammals",       label:"Wild-caught aquatic mammals", hint:"e.g., whales, dolphins, seals" },
+  { id:"f_an_other_wc_aqua",  field:"Other_wild_caught_aquatic_animals", label:"Other wild-caught aquatic animals", hint:"please specify in 15b below" },
+  { id:"f_an_unknown",        field:"Unknown_or_cannot_estimate",        label:"Unknown or cannot estimate" },
+];
+
+// ---- Intervention Fields ----
+const INTERVENTIONS = [
+  { group:"GOVERNMENT", fields:[
+    { id:"f_int_gov_food",   field:"GOVERNMENT_Food_policy_advocacy",          label:"Food policy advocacy", hint:"lobbying or lawsuits regarding nutrition guidelines, health policy, alternative protein regulations" },
+    { id:"f_int_gov_agri",   field:"GOVERNMENT_Agricultural_policy_advocacy",  label:"Agricultural policy advocacy", hint:"lobbying or lawsuits regarding agricultural programs, product subsidies, land use policy" },
+    { id:"f_int_gov_env",    field:"GOVERNMENT_Environmental_policy_advocacy", label:"Environmental policy advocacy", hint:"lobbying or lawsuits regarding air and water policy, endangered species protection, standard setting" },
+    { id:"f_int_gov_animal", field:"GOVERNMENT_Animal_policy_advocacy",        label:"Animal policy advocacy", hint:"lobbying or lawsuits regarding animal welfare policy" },
+    { id:"f_int_gov_elect",  field:"GOVERNMENT_Electioneering",                label:"Electioneering", hint:"influencing elections, political appointments" },
+  ]},
+  { group:"BUSINESS", fields:[
+    { id:"f_int_biz_prod",   field:"BUSINESS_Producer_outreach",                             label:"Producer outreach" },
+    { id:"f_int_biz_lit",    field:"BUSINESS_Corporate_litigation",                          label:"Corporate litigation" },
+    { id:"f_int_biz_veg",    field:"BUSINESS_Corporate_and_institutional_engagement_Veg_n_outreach", label:"Corporate and institutional engagement: Veg*n outreach" },
+    { id:"f_int_biz_wel",    field:"BUSINESS_Corporate_and_institutional_engagement_Welfare_improvements", label:"Corporate and institutional engagement: Welfare improvements" },
+    { id:"f_int_biz_fin_inf",field:"BUSINESS_Finance_Influencing_investment",                label:"Finance: Influencing investment" },
+    { id:"f_int_biz_fin_pro",field:"BUSINESS_Finance_Providing_investment",                  label:"Finance: Providing investment" },
+    { id:"f_int_biz_label",  field:"BUSINESS_Product_labeling_and_certification",            label:"Product labeling and certification" },
+  ]},
+  { group:"PUBLIC", fields:[
+    { id:"f_int_pub_books",  field:"PUBLIC_Books_documentaries_and_other_films_podcasts",                         label:"Books, documentaries and other films, podcasts" },
+    { id:"f_int_pub_celeb",  field:"PUBLIC_Celebrity_and_influencer_outreach",                                    label:"Celebrity and influencer outreach" },
+    { id:"f_int_pub_edu",    field:"PUBLIC_School_or_university_classes_academic_programs_university_partnerships", label:"School or university classes, academic programs, university partnerships" },
+    { id:"f_int_pub_inv",    field:"PUBLIC_Investigations",                                                        label:"Investigations" },
+    { id:"f_int_pub_journ",  field:"PUBLIC_Journalism_outreach_to_mainstream_media_and_journalists1",             label:"Journalism, outreach to mainstream media and journalists" },
+    { id:"f_int_pub_phys",   field:"PUBLIC_Physical_advertising_billboards_print_ads_stickers_leaflets",          label:"Physical advertising (billboards, print ads, stickers, leaflets)" },
+    { id:"f_int_pub_mob",    field:"PUBLIC_Mass_mobilizations_and_protests",                                       label:"Mass mobilizations and protests" },
+    { id:"f_int_pub_dig",    field:"PUBLIC_Digital_outreach_social_media_campaigns_online_ads_apps_veg_n_pledges", label:"Digital outreach (social media campaigns, online ads, apps, veg*n pledges)" },
+    { id:"f_int_pub_conf",   field:"PUBLIC_Conferences_and_public_events",                                        label:"Conferences and public events" },
+  ]},
+  { group:"MOVEMENT", fields:[
+    { id:"f_int_mov_fund_inf",field:"MOVEMENT_Funding_Influencing_funding",                                                                      label:"Funding: Influencing funding" },
+    { id:"f_int_mov_fund_pro",field:"MOVEMENT_Funding_Providing_funding",                                                                        label:"Funding: Providing funding" },
+    { id:"f_int_mov_net",     field:"MOVEMENT_Network_building_collaboration_opportunities_building_or_strengthening_networks_and_coali",         label:"Network building (building or strengthening networks and coalitions)" },
+    { id:"f_int_mov_res",     field:"MOVEMENT_Research_surveys_data_driven_analyses_peer_reviewed_articles_data_presentation_tools",             label:"Research (surveys, data-driven analyses, peer-reviewed articles, data presentation tools)" },
+    { id:"f_int_mov_skill",   field:"MOVEMENT_Skill_building_training_programs_staff_education",                                                 label:"Skill building (training programs, staff education)" },
+    { id:"f_int_mov_mon",     field:"MOVEMENT_Monitoring_and_evaluation",                                                                        label:"Monitoring and evaluation" },
+    { id:"f_int_mov_prof",    field:"MOVEMENT_Professional_services_legal_representation_and_advice_technical_services",                         label:"Professional services (legal representation and advice, technical services)" },
+  ]},
+  { group:"ANIMALS", fields:[
+    { id:"f_int_ani_sanct",  field:"ANIMALS_Sanctuaries_veterinary_care_and_rehabilitation", label:"Sanctuaries, veterinary care, and rehabilitation" },
+    { id:"f_int_ani_rescue", field:"ANIMALS_Rescue_and_direct_action",                       label:"Rescue and direct action" },
+  ]},
+  { group:"OTHER", fields:[
+    { id:"f_int_other",      field:"OTHER_please_specify_in_16b_below",                      label:"OTHER (please specify in 16b)" },
+  ]},
+];
+
+// ---- Outcomes ----
+const OUTCOMES = [
+  { id:"f_out_decr_avail",   field:"Decreased_availability_of_animal_products",       label:"Decreased availability of animal products" },
+  { id:"f_out_decr_cons",    field:"Decreased_consumption_of_animal_products",        label:"Decreased consumption of animal products" },
+  { id:"f_out_direct",       field:"Direct_help",                                     label:"Direct help" },
+  { id:"f_out_welfare",      field:"Improvement_of_welfare_standards1",               label:"Improvement of welfare standards" },
+  { id:"f_out_incr_avail",   field:"Increased_availability_of_animal_free_products",  label:"Increased availability of animal-free products" },
+  { id:"f_out_incr_eng",     field:"Increased_engagement_in_animal_advocacy",         label:"Increased engagement in animal advocacy" },
+  { id:"f_out_incr_know",    field:"Increased_knowledge_or_skills_for_animal_advocacy", label:"Increased knowledge or skills for animal advocacy" },
+  { id:"f_out_incr_prev",    field:"Increased_prevalence_of_anti_speciesist_values",  label:"Increased prevalence of anti-speciesist values" },
+];
+
+// ---- Country Regions ----
+const COUNTRY_REGIONS = [
+  { region: "a_Northern_America_Leave_blank_if_no_expenses_in_Northern_America",
+    label: "Northern America",
+    countries: ["Bermuda","Canada","Greenland","Saint Pierre and Miquelon","United States of America"] },
+  { region: "b_Latin_America_and_the_Caribbean_Leave_blank_if_no_expenses_in_Latin_America_and_the_Caribbean",
+    label: "Latin America and the Caribbean",
+    countries: ["Anguilla","Antigua and Barbuda","Argentina","Aruba","Bahamas","Barbados","Belize","Bolivia (Plurinational State of)","Bonaire, Saint Eustatius and Saba","Brazil","British Virgin Islands","Cayman Islands","Chile","Colombia","Costa Rica","Cuba","Curaçao","Dominica","Dominican Republic","Ecuador","El Salvador","Falkland Islands (Malvinas)","French Guiana","Grenada","Guadeloupe","Guatemala","Guyana","Haiti","Honduras","Jamaica","Martinique","Mexico","Montserrat","Nicaragua","Panama","Paraguay","Peru","Puerto Rico","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Sint Maarten (Dutch part)","Suriname","Trinidad and Tobago","Turks and Caicos Islands","United States Virgin Islands","Uruguay","Venezuela (Bolivarian Republic of)"] },
+  { region: "c_Sub_Saharan_Africa_Leave_blank_if_no_expenses_in_Sub_Saharan_Africa",
+    label: "Sub-Saharan Africa",
+    countries: ["Angola","Benin","Botswana","Burkina Faso","Burundi","Cabo Verde","Cameroon","Central African Republic","Chad","Comoros","Congo","Côte d'Ivoire","Democratic Republic of the Congo","Djibouti","Equatorial Guinea","Eritrea","Eswatini","Ethiopia","Gabon","Gambia","Ghana","Guinea","Guinea-Bissau","Kenya","Lesotho","Liberia","Madagascar","Malawi","Mali","Mauritania","Mauritius","Mayotte","Mozambique","Namibia","Niger","Nigeria","Réunion","Rwanda","Saint Helena","São Tomé and Príncipe","Senegal","Seychelles","Sierra Leone","Somalia","South Africa","South Sudan","Sudan","Tanzania (United Republic of)","Togo","Uganda","Zambia","Zimbabwe"] },
+  { region: "d_Northern_Africa_and_Western_Asia_Leave_blank_if_no_expenses_in_Northern_Africa_and_Western_Asia",
+    label: "Northern Africa and Western Asia",
+    countries: ["Algeria","Bahrain","Egypt","Iraq","Israel","Jordan","Kuwait","Lebanon","Libya","Mauritania","Morocco","Oman","Qatar","Saudi Arabia","State of Palestine","Syrian Arab Republic","Tunisia","Türkiye","United Arab Emirates","Western Sahara","Yemen"] },
+  { region: "e_Europe_Leave_blank_if_no_expenses_in_Europe",
+    label: "Europe",
+    countries: ["Albania","Andorra","Austria","Belarus","Belgium","Bosnia and Herzegovina","Bulgaria","Channel Islands","Croatia","Cyprus","Czechia","Denmark","Estonia","Faroe Islands","Finland","France","Germany","Gibraltar","Greece","Holy See","Hungary","Iceland","Ireland","Isle of Man","Italy","Latvia","Liechtenstein","Lithuania","Luxembourg","Malta","Monaco","Montenegro","Netherlands","North Macedonia","Norway","Poland","Portugal","Republic of Moldova","Romania","Russian Federation","San Marino","Serbia","Slovakia","Slovenia","Spain","Sweden","Switzerland","Ukraine","United Kingdom of Great Britain and Northern Ireland"] },
+  { region: "f_Central_and_Southern_Asia_Leave_blank_if_no_expenses_in_Central_and_Southern_Asia",
+    label: "Central and Southern Asia",
+    countries: ["Afghanistan","Bangladesh","Bhutan","India","Iran (Islamic Republic of)","Kazakhstan","Kyrgyzstan","Maldives","Nepal","Pakistan","Sri Lanka","Tajikistan","Turkmenistan","Uzbekistan"] },
+  { region: "g_Eastern_and_South_Eastern_Asia_Leave_blank_if_no_expenses_in_Eastern_and_South_Eastern_Asia",
+    label: "Eastern and South-Eastern Asia",
+    countries: ["Brunei Darussalam","Cambodia","China","Democratic People's Republic of Korea","Hong Kong","Indonesia","Japan","Lao People's Democratic Republic","Macao","Malaysia","Mongolia","Myanmar","Philippines","Republic of Korea","Singapore","Taiwan","Thailand","Timor-Leste","Viet Nam"] },
+  { region: "h_Oceania_Leave_blank_if_no_expenses_in_Oceania",
+    label: "Oceania",
+    countries: ["American Samoa","Australia","Cook Islands","Fiji","French Polynesia","Guam","Kiribati","Marshall Islands","Micronesia (Federated States of)","Nauru","New Caledonia","New Zealand","Niue","Northern Mariana Islands","Palau","Papua New Guinea","Pitcairn","Samoa","Solomon Islands","Tokelau","Tonga","Tuvalu","Vanuatu","Wallis and Futuna"] },
+];
+
+// ---- CURRENCIES (static list - most used) ----
+const CURRENCIES = [
+  "AED - UAE Dirham","AFN - Afghan Afghani","ALL - Albanian Lek","ARS - Argentine Peso",
+  "AUD - Australian Dollar","BDT - Bangladeshi Taka","BRL - Brazilian Real",
+  "CAD - Canadian Dollar","CHF - Swiss Franc","CLP - Chilean Peso","CNY - Chinese Yuan",
+  "COP - Colombian Peso","CZK - Czech Koruna","DKK - Danish Krone","EGP - Egyptian Pound",
+  "EUR - Euro","GBP - British Pound Sterling","GHS - Ghanaian Cedi","HKD - Hong Kong Dollar",
+  "HUF - Hungarian Forint","IDR - Indonesian Rupiah","ILS - Israeli New Shekel",
+  "INR - Indian Rupee","JPY - Japanese Yen","KES - Kenyan Shilling","KRW - South Korean Won",
+  "MAD - Moroccan Dirham","MXN - Mexican Peso","MYR - Malaysian Ringgit","NGN - Nigerian Naira",
+  "NOK - Norwegian Krone","NZD - New Zealand Dollar","PEN - Peruvian Sol",
+  "PHP - Philippine Peso","PKR - Pakistani Rupee","PLN - Polish Zloty",
+  "RON - Romanian Leu","RUB - Russian Ruble","SAR - Saudi Riyal","SEK - Swedish Krona",
+  "SGD - Singapore Dollar","THB - Thai Baht","TRY - Turkish Lira","TWD - New Taiwan Dollar",
+  "TZS - Tanzanian Shilling","UAH - Ukrainian Hryvnia","UGX - Ugandan Shilling",
+  "USD - United States Dollar","VND - Vietnamese Dong","ZAR - South African Rand",
+  "ZMW - Zambian Kwacha",
+];
+
+// ---- COUNTRIES (flat list for HQ country dropdown) ----
+const ALL_COUNTRIES = [...new Set(COUNTRY_REGIONS.flatMap(r => r.countries))].sort();
+
+/* ==============================================
+   INITIALIZATION
+   ============================================== */
+ZOHO.CREATOR.WUTIL.onAppLoad().then(async () => {
+  try {
+    showLoader("Initializing survey…");
+    buildProgressBar();
+    buildRevenueSources();
+    buildAnimalGrid();
+    buildInterventionGrid();
+    buildOutcomeGrid();
+    buildCountryRegions();
+    populateDropdowns();
+
+    // Get login user info
+    const initData = await ZOHO.CREATOR.WUTIL.getInitParams();
+    loginEmail = initData.loginUser || "";
+    currentYear = new Date().getFullYear();
+
+    document.getElementById("surveyYear").textContent = currentYear;
+
+    // Check for existing survey record
+    await loadSurveyData();
+
+    hideLoader();
+  } catch(e) {
+    console.error("Init error:", e);
+    hideLoader();
+  }
+});
+
+async function loadSurveyData() {
+  try {
+    showLoader("Loading your survey data…");
+
+    // Try to fetch current year record
+    const resp = await ZOHO.CREATOR.DATA.getRecords({
+      appName: APP_NAME,
+      reportName: REPORT_NAME,
+      criteria: 'What_is_your_work_email_address == "' + loginEmail + '" && Current_Year.Grant_Cycle == ' + currentYear,
+      max_records: 1
+    });
+
+    if (resp && resp.data && resp.data.length > 0) {
+      surveyRecord = resp.data[0];
+      surveyId = surveyRecord.ID;
+
+      const status = surveyRecord.Form_Status || "Not Completed";
+      updateStatusBadge(status);
+
+      if (status === "Completed") {
+        goStep(9);
+        hideLoader();
+        return;
+      }
+
+      // Populate form fields
+      populateFromRecord(surveyRecord);
+    }
+
+    // Load previous year record for comparison
+    try {
+      const prevResp = await ZOHO.CREATOR.DATA.getRecords({
+        appName: APP_NAME,
+        reportName: REPORT_NAME,
+        criteria: 'What_is_your_work_email_address == "' + loginEmail + '" && Current_Year.Grant_Cycle == ' + (currentYear - 1),
+        max_records: 1
+      });
+      if (prevResp && prevResp.data && prevResp.data.length > 0) {
+        prevRecord = prevResp.data[0];
+        populatePrevData(prevRecord);
+      }
+    } catch(e) { /* no previous year data */ }
+
+    hideLoader();
+  } catch(e) {
+    console.warn("Could not load survey data:", e);
+    hideLoader();
+  }
+}
+
+/* ==============================================
+   POPULATE FROM RECORD
+   ============================================== */
+function populateFromRecord(rec) {
+  if (!rec) return;
+
+  setVal("f_first_name",   rec["What_is_your_first_name"]?.first_name || "");
+  setVal("f_last_name",    rec["What_is_your_first_name"]?.last_name  || "");
+  setVal("f_email",        rec["What_is_your_work_email_address"]     || loginEmail);
+  setVal("f_job_title",    rec["What_is_your_job_title"]              || "");
+  setVal("f_org_name",     rec["a_What_is_your_organization_s_legal_name_If_your_organization_is_not_registered_please_provide_the"] || "");
+  setVal("f_other_names",  rec["b_Does_your_organization_use_any_other_name_s_If_so_please_list_them_here_If_not_leave_this_questi"] || "");
+  setVal("f_website",      rec["What_is_your_organization_s_full_website_URL"] || "");
+  setVal("f_hq_country",   rec["In_what_country_is_your_organization_s_headquarters_located"] || "");
+
+  const fyEnd = rec["When_did_your_organization_s_last_fiscal_year_end_For_many_organizations_the_fiscal_year_ends_in_D"];
+  if (fyEnd) {
+    // Convert DD-MMM-YYYY → YYYY-MM-DD for date input
+    const d = parseZohoDate(fyEnd);
+    if (d) setVal("f_fiscal_year_end", d);
+  }
+
+  setVal("f_currency",     rec["In_what_currency_would_you_like_to_report_your_financial_data_Your_selected_currency_will_apply_to"] || "");
+  setVal("f_staff_count",  rec["At_the_end_of_your_organization_s_last_fiscal_year_how_many_paid_staff_members_including_employees"] || "");
+
+  // Revenue
+  setVal("f_total_revenue",     rec["a_For_your_last_fiscal_year_what_was_your_organization_s_total_revenue_from_all_sources_Please_ent1"] || "");
+  setVal("f_revenue_currency",  rec["b_Please_select_the_currency_that_corresponds_to_the_revenue_number_you_provided"] || "");
+
+  REVENUE_SOURCES.forEach(s => {
+    setVal(s.id, rec[s.field] || "");
+  });
+  calcTotal("revenue");
+
+  // Expenses
+  setVal("f_total_expenses",    rec["a_For_your_last_fiscal_year_what_were_your_organization_s_total_expenses_Please_write_your_answer"] || "");
+  setVal("f_expenses_currency", rec["b_Please_select_the_currency_that_corresponds_to_the_expenses_number_you_provided"] || "");
+  setVal("f_regrant_amount",    rec["c_During_the_fiscal_year_ending_DATE_how_much_funding_did_you_grant_to_other_organizations_which_i"] || "");
+  setVal("f_focus_food_animals",rec["Work_directly_or_indirectly_benefiting_animals_farmed_or_caught_for_food"] || "");
+  setVal("f_focus_other_animals",rec["Work_directly_or_indirectly_benefiting_other_non_human_animals_0"] || "");
+  setVal("f_focus_humans",      rec["Work_directly_or_indirectly_benefiting_humans_or_other_concerns"] || "");
+  calcTotal("focus");
+
+  // Animals
+  ANIMALS.forEach(a => { setVal(a.id, rec[a.field] || ""); });
+  calcTotal("animal");
+  setVal("f_other_animals_specify", rec["b_If_you_assigned_a_percentage_to_any_category_marked_other_please_specify_in_15b_please_use_this"] || "");
+
+  // Interventions
+  INTERVENTIONS.forEach(g => g.fields.forEach(f => { setVal(f.id, rec[f.field] || ""); }));
+  calcTotal("intervention");
+  setVal("f_other_intervention_specify", rec["b_If_you_assigned_a_percentage_to_OTHER_using_the_slider_above_please_specify_here_Leave_blank_if1"] || "");
+
+  // Outcomes
+  OUTCOMES.forEach(o => { setVal(o.id, rec[o.field] || ""); });
+  calcTotal("outcome");
+
+  // Radio values
+  setRadioVal("emailOptIn", rec["May_we_send_you_occasional_emails_about_the_survey_results_and_future_editions_of_this_survey"] || "");
+  setRadioVal("perm_funders", rec["Funders"] || "");
+  setRadioVal("perm_funder_collab", rec["Funder_collaboratives_e_g_Senterra_Funders"] || "");
+  setRadioVal("perm_fundraising", rec["Fundraising_platforms_e_g_Granti"] || "");
+  setRadioVal("perm_research", rec["Research_organizations_e_g_Faunalytics"] || "");
+
+  // Country regions
+  COUNTRY_REGIONS.forEach(r => {
+    const saved = rec[r.region];
+    if (saved) {
+      const selectedCountries = Array.isArray(saved) ? saved : saved.split(",").map(s => s.trim());
+      selectedCountries.forEach(c => {
+        const chip = document.querySelector(`.country-chip[data-region="${r.region}"][data-country="${c}"]`);
+        if (chip) chip.classList.add("selected");
+      });
+      updateRegionCount(r.region);
+    }
+  });
+}
+
+function populatePrevData(prev) {
+  if (!prev) return;
+
+  // Revenue prev
+  REVENUE_SOURCES.forEach(s => {
+    const prevField = PREV_REVENUE_FIELDS[s.field];
+    if (prevField) {
+      const prevEl = document.getElementById("prev_" + s.id);
+      if (prevEl) prevEl.textContent = formatPct(prev[prevField]);
+    }
+  });
+
+  // Focus prev
+  setText("prev_focus_food_animals",  formatPct(prev["Work_directly_or_indirectly_benefiting_animals_farmed_or_caught_for_food"]));
+  setText("prev_focus_other_animals", formatPct(prev["Work_directly_or_indirectly_benefiting_other_non_human_animals_0"]));
+  setText("prev_focus_humans",        formatPct(prev["Work_directly_or_indirectly_benefiting_humans_or_other_concerns"]));
+
+  // Animals prev
+  ANIMALS.forEach(a => {
+    const el = document.getElementById("prev_" + a.id);
+    if (el) el.textContent = formatPct(prev[a.field]);
+  });
+
+  // Interventions prev
+  INTERVENTIONS.forEach(g => g.fields.forEach(f => {
+    const el = document.getElementById("prev_" + f.id);
+    if (el) el.textContent = formatPct(prev[f.field]);
+  }));
+
+  // Outcomes prev
+  OUTCOMES.forEach(o => {
+    const el = document.getElementById("prev_" + o.id);
+    if (el) el.textContent = formatPct(prev[o.field]);
+  });
+}
+
+/* ==============================================
+   SAVE DATA
+   ============================================== */
+async function saveCurrentStep(step) {
+  try {
+    const data = gatherStepData(step);
+    data["Form_Status"] = "Partially Completed";
+
+    if (surveyId) {
+      await ZOHO.CREATOR.DATA.updateRecord({
+        appName: APP_NAME,
+        formName: FORM_NAME,
+        id: surveyId,
+        data: { data }
+      });
+    } else {
+      // Create new record
+      data["What_is_your_work_email_address"] = getVal("f_email") || loginEmail;
+      const res = await ZOHO.CREATOR.DATA.addRecord({
+        appName: APP_NAME,
+        formName: FORM_NAME,
+        data: { data }
+      });
+      if (res && res.data) surveyId = res.data.ID;
+    }
+  } catch(e) {
+    console.warn("Save error:", e);
+  }
+}
+
+function gatherStepData(step) {
+  const d = {};
+  if (step === 1 || step === -1) {
+    d["What_is_your_first_name"]    = { first_name: getVal("f_first_name"), last_name: getVal("f_last_name") };
+    d["What_is_your_work_email_address"] = getVal("f_email");
+    d["What_is_your_job_title"]     = getVal("f_job_title");
+    d["a_What_is_your_organization_s_legal_name_If_your_organization_is_not_registered_please_provide_the"] = getVal("f_org_name");
+    d["b_Does_your_organization_use_any_other_name_s_If_so_please_list_them_here_If_not_leave_this_questi"]  = getVal("f_other_names");
+    d["What_is_your_organization_s_full_website_URL"] = getVal("f_website");
+    d["In_what_country_is_your_organization_s_headquarters_located"] = getVal("f_hq_country");
+    const fyRaw = getVal("f_fiscal_year_end");
+    if (fyRaw) d["When_did_your_organization_s_last_fiscal_year_end_For_many_organizations_the_fiscal_year_ends_in_D"] = formatDateForZoho(fyRaw);
+    d["In_what_currency_would_you_like_to_report_your_financial_data_Your_selected_currency_will_apply_to"] = getVal("f_currency");
+    d["At_the_end_of_your_organization_s_last_fiscal_year_how_many_paid_staff_members_including_employees"] = getVal("f_staff_count");
+  }
+  if (step === 2 || step === -1) {
+    d["a_For_your_last_fiscal_year_what_was_your_organization_s_total_revenue_from_all_sources_Please_ent1"] = getVal("f_total_revenue");
+    d["b_Please_select_the_currency_that_corresponds_to_the_revenue_number_you_provided"] = getVal("f_revenue_currency");
+    REVENUE_SOURCES.forEach(s => { const v = getVal(s.id); if(v !== "") d[s.field] = parseFloat(v) || 0; });
+    d["Total_Revenue"] = sumPct(REVENUE_SOURCES.map(s => getVal(s.id)));
+  }
+  if (step === 3 || step === -1) {
+    d["a_For_your_last_fiscal_year_what_were_your_organization_s_total_expenses_Please_write_your_answer"] = getVal("f_total_expenses");
+    d["b_Please_select_the_currency_that_corresponds_to_the_expenses_number_you_provided"] = getVal("f_expenses_currency");
+    d["c_During_the_fiscal_year_ending_DATE_how_much_funding_did_you_grant_to_other_organizations_which_i"] = getVal("f_regrant_amount");
+    d["Work_directly_or_indirectly_benefiting_animals_farmed_or_caught_for_food"] = parseFloat(getVal("f_focus_food_animals")) || 0;
+    d["Work_directly_or_indirectly_benefiting_other_non_human_animals_0"] = parseFloat(getVal("f_focus_other_animals")) || 0;
+    d["Work_directly_or_indirectly_benefiting_humans_or_other_concerns"] = parseFloat(getVal("f_focus_humans")) || 0;
+    d["Total_Expense"] = sumPct(["f_focus_food_animals","f_focus_other_animals","f_focus_humans"].map(id => getVal(id)));
+  }
+  if (step === 4 || step === -1) {
+    COUNTRY_REGIONS.forEach(r => {
+      const selected = [...document.querySelectorAll(`.country-chip.selected[data-region="${r.region}"]`)].map(el => el.dataset.country);
+      d[r.region] = selected.join(",");
+    });
+  }
+  if (step === 5 || step === -1) {
+    ANIMALS.forEach(a => { const v = getVal(a.id); if(v !== "") d[a.field] = parseFloat(v) || 0; });
+    d["Total_Animal"] = sumPct(ANIMALS.map(a => getVal(a.id)));
+    d["b_If_you_assigned_a_percentage_to_any_category_marked_other_please_specify_in_15b_please_use_this"] = getVal("f_other_animals_specify");
+  }
+  if (step === 6 || step === -1) {
+    INTERVENTIONS.forEach(g => g.fields.forEach(f => { const v = getVal(f.id); if(v !== "") d[f.field] = parseFloat(v) || 0; }));
+    const allIntFields = INTERVENTIONS.flatMap(g => g.fields.map(f => f.id));
+    d["Intervation_Total"] = sumPct(allIntFields.map(id => getVal(id)));
+    d["b_If_you_assigned_a_percentage_to_OTHER_using_the_slider_above_please_specify_here_Leave_blank_if1"] = getVal("f_other_intervention_specify");
+  }
+  if (step === 7 || step === -1) {
+    OUTCOMES.forEach(o => { const v = getVal(o.id); if(v !== "") d[o.field] = parseFloat(v) || 0; });
+    d["overall_intendedTotal"] = sumPct(OUTCOMES.map(o => getVal(o.id)));
+    d["May_we_send_you_occasional_emails_about_the_survey_results_and_future_editions_of_this_survey"] = radioValues["emailOptIn"] || "";
+  }
+  if (step === 8 || step === -1) {
+    d["Funders"] = radioValues["perm_funders"] || "";
+    d["Funder_collaboratives_e_g_Senterra_Funders"] = radioValues["perm_funder_collab"] || "";
+    d["Fundraising_platforms_e_g_Granti"] = radioValues["perm_fundraising"] || "";
+    d["Research_organizations_e_g_Faunalytics"] = radioValues["perm_research"] || "";
+  }
+  return d;
+}
+
+/* ==============================================
+   VALIDATION
+   ============================================== */
+function validateStep(step) {
+  clearErrors();
+  let valid = true;
+
+  if (step === 1) {
+    if (!getVal("f_first_name")) { showError("err_first_name"); markError("f_first_name"); valid = false; }
+    if (!getVal("f_last_name"))  { showError("err_last_name");  markError("f_last_name");  valid = false; }
+    if (!isValidEmail(getVal("f_email"))) { showError("err_email"); markError("f_email"); valid = false; }
+    if (!getVal("f_org_name"))   { showError("err_org_name");   markError("f_org_name");   valid = false; }
+    if (!getVal("f_hq_country")) { showError("err_hq_country"); markError("f_hq_country"); valid = false; }
+    if (!getVal("f_fiscal_year_end")) { showError("err_fiscal_year_end"); markError("f_fiscal_year_end"); valid = false; }
+    if (!getVal("f_currency"))   { showError("err_currency");   markError("f_currency");   valid = false; }
+    if (getVal("f_staff_count") === "") { showError("err_staff_count"); markError("f_staff_count"); valid = false; }
+  }
+
+  if (step === 2) {
+    if (!getVal("f_total_revenue")) { showError("err_total_revenue"); markError("f_total_revenue"); valid = false; }
+    const revTotal = sumPct(REVENUE_SOURCES.map(s => getVal(s.id)));
+    if (revTotal !== 0 && Math.abs(revTotal - 100) > 0.5) {
+      showErrEl("err_revenue_total");
+      showAlert("Revenue source percentages must total exactly 100%. Current total: " + revTotal + "%");
+      valid = false;
+    }
+  }
+
+  if (step === 3) {
+    if (!getVal("f_total_expenses")) { showError("err_total_expenses"); markError("f_total_expenses"); valid = false; }
+    const focusTotal = sumPct(["f_focus_food_animals","f_focus_other_animals","f_focus_humans"].map(id => getVal(id)));
+    if (focusTotal !== 0 && Math.abs(focusTotal - 100) > 0.5) {
+      showErrEl("err_focus_total");
+      showAlert("Focus area percentages must total exactly 100%. Current total: " + focusTotal + "%");
+      valid = false;
+    }
+  }
+
+  if (step === 5) {
+    const animalTotal = sumPct(ANIMALS.map(a => getVal(a.id)));
+    if (animalTotal !== 0 && Math.abs(animalTotal - 100) > 0.5) {
+      showErrEl("err_animal_total");
+      showAlert("Animal category percentages must total exactly 100%. Current total: " + animalTotal + "%");
+      valid = false;
+    }
+  }
+
+  if (step === 6) {
+    const intFields = INTERVENTIONS.flatMap(g => g.fields.map(f => f.id));
+    const intTotal = sumPct(intFields.map(id => getVal(id)));
+    if (intTotal !== 0 && Math.abs(intTotal - 100) > 0.5) {
+      showErrEl("err_intervention_total");
+      showAlert("Intervention percentages must total exactly 100%. Current total: " + intTotal + "%");
+      valid = false;
+    }
+  }
+
+  if (step === 7) {
+    const outcomeTotal = sumPct(OUTCOMES.map(o => getVal(o.id)));
+    if (outcomeTotal !== 0 && Math.abs(outcomeTotal - 100) > 0.5) {
+      showErrEl("err_outcome_total");
+      showAlert("Outcome percentages must total exactly 100%. Current total: " + outcomeTotal + "%");
+      valid = false;
+    }
+  }
+
+  return valid;
+}
+
+/* ==============================================
+   NAVIGATION
+   ============================================== */
+async function nextStep(fromStep) {
+  clearAlert();
+  if (!validateStep(fromStep)) return;
+
+  showLoader("Saving your data…");
+  await saveCurrentStep(fromStep);
+  hideLoader();
+
+  goStep(fromStep + 1);
+  updateFyDateDisplays();
+}
+
+function goStep(idx) {
+  STEPS.forEach((s, i) => {
+    const el = document.getElementById(s.id);
+    if (el) el.classList.toggle("active", i === idx);
+  });
+  currentStep = idx;
+  updateProgressBar();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  clearAlert();
+}
+
+async function beginSurvey() {
+  goStep(1);
+  if (!surveyRecord && loginEmail) {
+    document.getElementById("f_email").value = loginEmail;
+  }
+}
+
+async function submitSurvey() {
+  clearAlert();
+  showLoader("Submitting your survey…");
+  try {
+    const data = gatherStepData(-1); // gather all
+    data["Form_Status"] = "Completed";
+
+    if (surveyId) {
+      await ZOHO.CREATOR.DATA.updateRecord({
+        appName: APP_NAME,
+        formName: FORM_NAME,
+        id: surveyId,
+        data: { data }
+      });
+    } else {
+      const res = await ZOHO.CREATOR.DATA.addRecord({
+        appName: APP_NAME,
+        formName: FORM_NAME,
+        data: { data }
+      });
+      if (res && res.data) surveyId = res.data.ID;
+    }
+    hideLoader();
+    goStep(9);
+    updateStatusBadge("Completed");
+  } catch(e) {
+    hideLoader();
+    showAlert("An error occurred while submitting. Please try again.");
+    console.error(e);
+  }
+}
+
+/* ==============================================
+   UI BUILDERS
+   ============================================== */
+function buildProgressBar() {
+  const container = document.getElementById("progressSteps");
+  STEPS.slice(0, -1).forEach((s, i) => {
+    const div = document.createElement("div");
+    div.className = "progress-step" + (i === 0 ? " active" : "");
+    div.dataset.step = i;
+    div.onclick = () => { if (i <= currentStep) goStep(i); };
+    div.innerHTML = `<div class="step-circle">${i === 0 ? "★" : i}</div><div class="step-label">${s.label}</div>`;
+    container.appendChild(div);
+  });
+}
+
+function updateProgressBar() {
+  const steps = document.querySelectorAll(".progress-step");
+  steps.forEach((s, i) => {
+    s.classList.toggle("active", i === currentStep);
+    s.classList.toggle("done",   i < currentStep);
+  });
+  const pct = Math.min(100, (currentStep / (STEPS.length - 2)) * 100);
+  document.getElementById("progressFill").style.width = pct + "%";
+}
+
+function buildRevenueSources() {
+  const grid = document.getElementById("revenueSourcesGrid");
+  REVENUE_SOURCES.forEach(s => {
+    const row = document.createElement("div");
+    row.className = "pct-grid";
+    row.innerHTML = `
+      <div class="pct-label">${s.label}${s.hint ? `<small>${s.hint}</small>` : ""}</div>
+      <input type="number" class="pct-input" id="${s.id}" placeholder="0" min="0" max="100" oninput="calcTotal('revenue')" onblur="validatePctInput(this)">
+      <div class="pct-prev" id="prev_${s.id}">—</div>`;
+    grid.appendChild(row);
+  });
+}
+
+function buildAnimalGrid() {
+  const grid = document.getElementById("animalGrid");
+  ANIMALS.forEach(a => {
+    const row = document.createElement("div");
+    row.className = "pct-grid";
+    row.innerHTML = `
+      <div class="pct-label">${a.label}${a.hint ? `<small>${a.hint}</small>` : ""}</div>
+      <input type="number" class="pct-input" id="${a.id}" placeholder="0" min="0" max="100" oninput="calcTotal('animal')" onblur="validatePctInput(this)">
+      <div class="pct-prev" id="prev_${a.id}">—</div>`;
+    grid.appendChild(row);
+  });
+}
+
+function buildInterventionGrid() {
+  const grid = document.getElementById("interventionGrid");
+  INTERVENTIONS.forEach(group => {
+    const head = document.createElement("div");
+    head.className = "section-head";
+    head.style.cssText = "margin:18px 0 8px;font-size:12px;";
+    const emoji = {GOVERNMENT:"🏛️",BUSINESS:"🏢",PUBLIC:"👥",MOVEMENT:"🌱",ANIMALS:"🐾",OTHER:"➕"}[group.group]||"";
+    head.innerHTML = `<span>${emoji} ${group.group}</span>`;
+    grid.appendChild(head);
+
+    group.fields.forEach(f => {
+      const row = document.createElement("div");
+      row.className = "pct-grid";
+      row.innerHTML = `
+        <div class="pct-label">${f.label}${f.hint ? `<small>${f.hint}</small>` : ""}</div>
+        <input type="number" class="pct-input" id="${f.id}" placeholder="0" min="0" max="100" oninput="calcTotal('intervention')" onblur="validatePctInput(this)">
+        <div class="pct-prev" id="prev_${f.id}">—</div>`;
+      grid.appendChild(row);
+    });
+  });
+}
+
+function buildOutcomeGrid() {
+  const grid = document.getElementById("outcomeGrid");
+  OUTCOMES.forEach(o => {
+    const row = document.createElement("div");
+    row.className = "pct-grid";
+    row.innerHTML = `
+      <div class="pct-label">${o.label}</div>
+      <input type="number" class="pct-input" id="${o.id}" placeholder="0" min="0" max="100" oninput="calcTotal('outcome')" onblur="validatePctInput(this)">
+      <div class="pct-prev" id="prev_${o.id}">—</div>`;
+    grid.appendChild(row);
+  });
+}
+
+function buildCountryRegions() {
+  const container = document.getElementById("countryRegions");
+  COUNTRY_REGIONS.forEach(r => {
+    const regionDiv = document.createElement("div");
+    regionDiv.className = "country-region";
+    regionDiv.innerHTML = `
+      <div class="region-toggle" id="toggle_${r.region}" onclick="toggleRegion('${r.region}')">
+        <span class="region-name">🌍 ${r.label}</span>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="region-count" id="count_${r.region}"></span>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="country-list" id="list_${r.region}">
+        ${r.countries.map(c => `
+          <label class="country-chip" data-region="${r.region}" data-country="${c}" onclick="toggleCountry(this)">
+            <input type="checkbox" value="${c}"> ${c}
+          </label>`).join("")}
+      </div>`;
+    container.appendChild(regionDiv);
+  });
+}
+
+function populateDropdowns() {
+  // Countries
+  const countrySelects = ["f_hq_country"];
+  countrySelects.forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    ALL_COUNTRIES.forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c; opt.textContent = c;
+      sel.appendChild(opt);
+    });
+  });
+
+  // Currencies
+  const currencySelects = ["f_currency", "f_revenue_currency", "f_expenses_currency"];
+  currencySelects.forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    CURRENCIES.forEach(c => {
+      const opt = document.createElement("option");
+      const code = c.split(" - ")[0];
+      opt.value = code; opt.textContent = c;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+/* ==============================================
+   COUNTRY REGION TOGGLES
+   ============================================== */
+function toggleRegion(regionId) {
+  const listEl   = document.getElementById("list_" + regionId);
+  const toggleEl = document.getElementById("toggle_" + regionId);
+  const isOpen   = listEl.classList.contains("open");
+  listEl.classList.toggle("open",   !isOpen);
+  toggleEl.classList.toggle("open", !isOpen);
+}
+
+function toggleCountry(chip) {
+  chip.classList.toggle("selected");
+  const regionId = chip.dataset.region;
+  const input = chip.querySelector("input");
+  if (input) input.checked = chip.classList.contains("selected");
+  updateRegionCount(regionId);
+  const toggle = document.getElementById("toggle_" + regionId);
+  const hasAny = document.querySelectorAll(`.country-chip.selected[data-region="${regionId}"]`).length > 0;
+  if (toggle) toggle.classList.toggle("has-selection", hasAny);
+}
+
+function updateRegionCount(regionId) {
+  const count = document.querySelectorAll(`.country-chip.selected[data-region="${regionId}"]`).length;
+  const el = document.getElementById("count_" + regionId);
+  if (el) el.textContent = count > 0 ? count + " selected" : "";
+  const toggle = document.getElementById("toggle_" + regionId);
+  if (toggle) toggle.classList.toggle("has-selection", count > 0);
+}
+
+/* ==============================================
+   TOTAL CALCULATIONS
+   ============================================== */
+function calcTotal(type) {
+  let fields = [], totalId = "", errId = "";
+
+  if (type === "revenue") {
+    fields = REVENUE_SOURCES.map(s => getVal(s.id));
+    totalId = "revenueTotalVal";
+    errId   = "err_revenue_total";
+  } else if (type === "focus") {
+    fields = [getVal("f_focus_food_animals"), getVal("f_focus_other_animals"), getVal("f_focus_humans")];
+    totalId = "focusTotalVal";
+    errId   = "err_focus_total";
+  } else if (type === "animal") {
+    fields = ANIMALS.map(a => getVal(a.id));
+    totalId = "animalTotalVal";
+    errId   = "err_animal_total";
+  } else if (type === "intervention") {
+    fields = INTERVENTIONS.flatMap(g => g.fields.map(f => getVal(f.id)));
+    totalId = "interventionTotalVal";
+    errId   = "err_intervention_total";
+  } else if (type === "outcome") {
+    fields = OUTCOMES.map(o => getVal(o.id));
+    totalId = "outcomeTotalVal";
+    errId   = "err_outcome_total";
+  }
+
+  const total = sumPct(fields);
+  const el = document.getElementById(totalId);
+  if (!el) return;
+  el.textContent = total + "%";
+  el.className = "pct-total-val " + (total === 100 ? "ok" : total > 100 ? "over" : "warn");
+
+  const errEl = document.getElementById(errId);
+  if (errEl) errEl.style.display = (total > 0 && total !== 100) ? "block" : "none";
+}
+
+function validatePctInput(input) {
+  const val = parseFloat(input.value);
+  if (!isNaN(val) && (val < 0 || val > 100)) {
+    input.classList.add("error");
+    input.value = Math.max(0, Math.min(100, val));
+    setTimeout(() => input.classList.remove("error"), 2000);
+  }
+}
+
+/* ==============================================
+   RADIO / SELECT HELPERS
+   ============================================== */
+function selectRadio(name, value, labelEl) {
+  radioValues[name] = value;
+  const group = labelEl.closest(".radio-group");
+  if (group) group.querySelectorAll(".radio-opt").forEach(o => o.classList.remove("selected"));
+  labelEl.classList.add("selected");
+}
+
+function setRadioVal(name, value) {
+  if (!value) return;
+  radioValues[name] = value;
+  const opts = document.querySelectorAll(`input[name="${name}"]`);
+  opts.forEach(opt => {
+    if (opt.value === value) {
+      opt.closest(".radio-opt").classList.add("selected");
+    }
+  });
+}
+
+/* ==============================================
+   FISCAL YEAR DATE DISPLAYS
+   ============================================== */
+function updateFyDateDisplays() {
+  const dateVal = getVal("f_fiscal_year_end");
+  if (!dateVal) return;
+  const formatted = formatDateDisplay(dateVal);
+  ["fyDateDisplay2","fyDateDisplay3","fyDateDisplay3b"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = formatted;
+  });
+}
+
+/* ==============================================
+   STATUS BADGE
+   ============================================== */
+function updateStatusBadge(status) {
+  const badge = document.getElementById("statusBadge");
+  if (!badge) return;
+  badge.textContent = status;
+  badge.style.background = status === "Completed"
+    ? "rgba(76,175,125,0.3)" : status === "Partially Completed"
+    ? "rgba(255,193,7,0.3)" : "rgba(255,255,255,0.2)";
+}
+
+/* ==============================================
+   UTILITIES
+   ============================================== */
+function getVal(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+function setVal(id, v) {
+  const el = document.getElementById(id);
+  if (el && v !== null && v !== undefined) el.value = v;
+}
+function setText(id, v) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = v;
+}
+function sumPct(arr) {
+  return Math.round(arr.reduce((s, v) => s + (parseFloat(v) || 0), 0) * 10) / 10;
+}
+function formatPct(v) {
+  if (v === null || v === undefined || v === "") return "—";
+  return parseFloat(v).toFixed(0) + "%";
+}
+function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+function parseZohoDate(d) {
+  if (!d) return null;
+  const months = {Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};
+  const m = d.match(/(\d{2})-([A-Za-z]{3})-(\d{4})/);
+  if (m) return `${m[3]}-${months[m[2]]}-${m[1]}`;
+  return d;
+}
+function formatDateForZoho(d) {
+  if (!d) return "";
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const dt = new Date(d);
+  if (isNaN(dt)) return d;
+  return `${String(dt.getDate()).padStart(2,"0")}-${months[dt.getMonth()]}-${dt.getFullYear()}`;
+}
+function formatDateDisplay(d) {
+  if (!d) return "your last fiscal year";
+  const dt = new Date(d);
+  if (isNaN(dt)) return d;
+  return dt.toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric" });
+}
+
+// Error helpers
+function showError(id) { const e = document.getElementById(id); if(e) e.classList.add("visible"); }
+function showErrEl(id) { const e = document.getElementById(id); if(e) e.style.display = "block"; }
+function markError(id) { const e = document.getElementById(id); if(e) e.classList.add("error"); }
+function clearErrors() {
+  document.querySelectorAll(".field-error.visible").forEach(e => e.classList.remove("visible"));
+  document.querySelectorAll(".form-input.error,.form-select.error,.pct-input.error").forEach(e => e.classList.remove("error"));
+}
+function showAlert(msg) {
+  const b = document.getElementById("alertBanner");
+  b.textContent = msg; b.classList.add("visible");
+  b.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function clearAlert() {
+  const b = document.getElementById("alertBanner");
+  b.classList.remove("visible"); b.textContent = "";
+}
+
+// Loader helpers
+function showLoader(msg) {
+  document.getElementById("loadingText").textContent = msg || "Loading…";
+  document.getElementById("loadingOverlay").classList.remove("hidden");
+}
+function hideLoader() {
+  document.getElementById("loadingOverlay").classList.add("hidden");
+}
+</script>
+</body>
+</html>
